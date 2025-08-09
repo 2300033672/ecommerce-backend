@@ -94,6 +94,7 @@
     </dependencies>
 
     <build>
+        <finalName>ecommerce-backend</finalName>
         <plugins>
             <!-- Spring Boot WAR Plugin -->
             <plugin>
@@ -117,8 +118,8 @@
                     <deployer>
                         <type>remote</type>
                         <properties>
-                            <cargo.remote.username>deploy</cargo.remote.username>
-                            <cargo.remote.password>StrongPassword123</cargo.remote.password>
+                            <cargo.remote.username>admin</cargo.remote.username>
+                            <cargo.remote.password>admin</cargo.remote.password>
                             <cargo.remote.url>http://localhost:9090/manager/text</cargo.remote.url>
                         </properties>
                     </deployer>
