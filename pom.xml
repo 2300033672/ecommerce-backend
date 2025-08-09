@@ -131,11 +131,11 @@
                             <properties>
                                 <context>/ecommerce-backend</context>
                             </properties>
+                            <file>${project.build.directory}/ecommerce-backend.war</file>
                         </deployable>
                     </deployables>
                 </configuration>
             </plugin>
         </plugins>
     </build>
-
 </project>
