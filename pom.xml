@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" 
+<project xmlns="http://maven.apache.org/POM/4.0.0"
          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
                              http://maven.apache.org/xsd/maven-4.0.0.xsd">
@@ -94,12 +94,44 @@
   </dependencies>
 
   <build>
-    <finalName>ecommerce-backend</finalName>
     <plugins>
+      <!-- Spring Boot Maven Plugin -->
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
       </plugin>
+
+      <!-- Cargo Maven Plugin for remote Tomcat deploy -->
+      <plugin>
+        <groupId>org.codehaus.cargo</groupId>
+        <artifactId>cargo-maven2-plugin</artifactId>
+        <version>1.10.9</version>
+        <configuration>
+          <container>
+            <containerId>tomcat9x</containerId>
+            <type>remote</type>
+          </container>
+          <configuration>
+            <type>runtime</type>
+            <properties>
+              <cargo.remote.uri>http://localhost:9090/manager/text</cargo.remote.uri>
+              <cargo.remote.username>deploy</cargo.remote.username>
+              <cargo.remote.password>StrongPassword123</cargo.remote.password>
+            </properties>
+          </configuration>
+          <deployables>
+            <deployable>
+              <groupId>com.klu</groupId>
+              <artifactId>ecommerce</artifactId>
+              <type>war</type>
+              <properties>
+                <context>ecommerce-backend</context>
+              </properties>
+            </deployable>
+          </deployables>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
+
 </project>
